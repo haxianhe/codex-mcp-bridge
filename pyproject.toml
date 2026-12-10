@@ -14,7 +14,6 @@ dependencies = []
 [project.scripts]
 codex-mcp-bridge = "codex_mcp_bridge.mcp_server:main"
 codex-mcp-install = "codex_mcp_bridge.installer:main"
-image-gen-cooldown = "codex_mcp_bridge.cooldown:main"
 
 [tool.setuptools.packages.find]
 include = ["codex_mcp_bridge*"]

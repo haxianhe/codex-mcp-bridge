@@ -18,7 +18,6 @@ from codex_mcp_bridge.codex_runner import (
     build_resume_command,
     parse_jsonl_events,
 )
-from codex_mcp_bridge.cooldown import check_cooldown, clear_cooldown, mark_cooldown
 from codex_mcp_bridge.installer import (
     install_to_config,
     load_mcp_config,
@@ -218,33 +217,6 @@ class TestInstaller(unittest.TestCase):
             loaded2 = load_mcp_config(cfg)
             self.assertIn("other-server", loaded2["mcpServers"])
             self.assertNotIn("local-codex", loaded2["mcpServers"])
-
-
-class TestCooldownHelper(unittest.TestCase):
-    def test_cooldown_lifecycle_30_minutes(self) -> None:
-        with tempfile.TemporaryDirectory() as tmpdir:
-            flag = Path(tmpdir) / "image-generator-cooldown.json"
-            t0 = 1_796_340_000.0
-
-            st0 = check_cooldown(flag, now=t0)
-            self.assertFalse(st0["active"])
-            self.assertEqual(st0["recommended_channel"], "image-generator")
-            self.assertEqual(st0["fallback_chain"], ["image-generator", "local-codex", "google-flow"])
-            self.assertEqual(st0["blocked_channels"], ["dreamina-canvas"])
-
-            mark_cooldown(flag, minutes=30, reason="HTTP 429", now=t0)
-            st_mid = check_cooldown(flag, now=t0 + 15 * 60)
-            self.assertTrue(st_mid["active"])
-            self.assertEqual(st_mid["recommended_channel"], "local-codex")
-            self.assertEqual(st_mid["fallback_chain"], ["local-codex", "google-flow"])
-            self.assertEqual(st_mid["remaining_seconds"], 15 * 60)
-
-            st_after = check_cooldown(flag, now=t0 + 30 * 60 + 1)
-            self.assertFalse(st_after["active"])
-            self.assertEqual(st_after["recommended_channel"], "image-generator")
-
-            self.assertTrue(clear_cooldown(flag))
-            self.assertFalse(flag.exists())
 
 
 if __name__ == "__main__":
