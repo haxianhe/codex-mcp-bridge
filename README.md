@@ -1,4 +1,6 @@
-# codex-mcp-bridge
+# codex-mcp-bridge (Archived -> Merged into `ai-manju-infra`)
+
+> **Archived / Deprecated**: This repository has been merged into `haxianhe/ai-manju-infra` (`L1` unified routing & MCP bridge infrastructure) and is no longer maintained separately.
 
 A lightweight, **zero-dependency** MCP (Model Context Protocol) Stdio server that bridges your local **Codex CLI (`codex exec`)** into **Antigravity**, Cursor, Claude Desktop, or any MCP-compatible client.
 
